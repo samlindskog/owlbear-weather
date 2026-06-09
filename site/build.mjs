@@ -1,13 +1,7 @@
 import { argv } from 'node:process';
 import * as esbuild from 'esbuild';
+import { copy } from 'esbuild-plugin-copy';
 import { SourceMap } from 'node:module';
-import fs from 'fs';
-import process from 'process';
-
-if (!fs.existsSync('/.dockerenv')) {
-  console.error('Error: build.mjs must be executed within a Docker container.');
-  process.exit(1);
-}
 
 switch (argv[2]) {
    case 'dev':
@@ -20,19 +14,30 @@ switch (argv[2]) {
       print('USAGE: build dev|prod');
 }
 
-const outdir = process.env.BUILD_DIR;
+// const BUILD_DIR = process.env.BUILD_DIR;
 
 async function dev() {
    let ctx = await esbuild.context({
-      entryPoints: ['./src/main.jsx'],
+      entryPoints: ['./main.jsx'],
       loader: {
          '.html': 'text',
          '.woff': 'text',
          '.woff2': 'text',
       },
-      outdir: outdir,
+      outdir: './build',
       bundle: true,
       logLevel: 'info',
+		define: {
+			'API_URI': JSON.stringify(process.env.API_URI)
+		},
+		plugins: [
+			copy({
+				assets: {
+					from: ['./index.html'],
+					to: ['./index.html']
+				}
+			})
+		]
    });
 
    await ctx.watch();
@@ -40,7 +45,7 @@ async function dev() {
 
 async function prod() {
    let build = await esbuild.build({
-      entryPoints: ['./src/main.jsx'],
+      entryPoints: ['./main.jsx'],
       loader: {
          '.html': 'text',
          '.woff': 'text',
@@ -63,7 +68,18 @@ async function prod() {
       minify: true,
       treeShaking: true,
       bundle: true,
-      outdir: outdir,
+      outdir: './build',
       logLevel: 'info',
+		define: {
+			'API_URI': JSON.stringify(process.env.API_URI)
+		},
+		plugins: [
+			copy({
+				assets: {
+					from: ['./index.html'],
+					to: ['./index.html']
+				}
+			})
+		]
    });
 }

@@ -1,0 +1,26 @@
+services:
+  nginx-spa:
+    image: nginx-site:prod
+    build:
+      context: ./site
+      dockerfile: ./site/Dockerfile
+      target: prod
+    ports:
+      - 80:80
+    networks:
+      - ob-net
+    depends_on:
+      - python_api
+
+  python-api:
+    image: python-api:prod
+    build:
+      context: ./api
+      dockerfile: ./api/Dockerfile
+      target: prod
+    networks:
+      - ob-net
+
+networks:
+  ob-net:
+    driver: bridge

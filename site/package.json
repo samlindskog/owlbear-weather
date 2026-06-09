@@ -11,5 +11,12 @@
   "scripts": {
     "dev": "node ./build.mjs dev",
     "prod": "node ./build.mjs prod"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "esbuild-plugin-copy": "^2.1.1",
+    "eslint": "^9.39.4",
+    "eslint-plugin-react": "^7.37.5",
+    "globals": "^17.6.0"
   }
 }

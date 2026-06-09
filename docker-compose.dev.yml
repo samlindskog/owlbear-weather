@@ -1,0 +1,30 @@
+services:
+  nginx-spa:
+    image: nginx-site:dev
+    build:
+      context: ./site
+      dockerfile: Dockerfile
+      target: dev
+    #volumes:
+    #  - ./site:/app
+    ports:
+      - 80:80
+    networks:
+      - ob-net
+    depends_on:
+      - python-api
+
+  python-api:
+    image: python-api:dev
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+      target: base
+    #volumes:
+    #  - ./api:/app
+    networks:
+      - ob-net
+
+networks:
+  ob-net:
+    driver: bridge
