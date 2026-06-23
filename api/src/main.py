@@ -14,8 +14,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+DBPATH = "/app/db/weather.db"
+
 def init_db():
-    conn = sqlite3.connect("./db/weather.db")
+    conn = sqlite3.connect(DBPATH)
     cursor = conn.cursor()
     cursor.execute(
         "CREATE TABLE IF NOT EXISTS weather (id INTEGER PRIMARY KEY, condition TEXT)"
@@ -36,7 +38,7 @@ class WeatherUpdate(BaseModel):
 
 @app.get("/weather")
 def get_weather():
-    conn = sqlite3.connect("./db/weather.db")
+    conn = sqlite3.connect(DBPATH)
     cursor = conn.cursor()
     cursor.execute("SELECT condition FROM weather WHERE id = 1")
     condition = cursor.fetchone()[0]
@@ -45,7 +47,7 @@ def get_weather():
 
 @app.put("/weather")
 def update_weather(weather_update: WeatherUpdate):
-    conn = sqlite3.connect("./db/weather.db")
+    conn = sqlite3.connect(DBPATH)
     cursor = conn.cursor()
     cursor.execute(
         "UPDATE weather SET condition = ? WHERE id = 1", (weather_update.condition,)

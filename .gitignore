@@ -1,4 +1,6 @@
 site/node_modules
-app/db
+site/build
+api/db
+__pycache__/
 *.swp
 .DS_Store

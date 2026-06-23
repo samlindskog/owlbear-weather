@@ -1,12 +1,12 @@
 services:
-  nginx-spa:
+  nginx-site:
     image: nginx-site:dev
     build:
       context: ./site
       dockerfile: Dockerfile
       target: dev
-    #volumes:
-    #  - ./site:/app
+    volumes:
+      - ./site/src:/app/src
     ports:
       - 80:80
     networks:
@@ -20,8 +20,9 @@ services:
       context: ./api
       dockerfile: Dockerfile
       target: base
-    #volumes:
-    #  - ./api:/app
+    volumes:
+      - ./api/src:/app/src
+      - ./api/db:/app/db
     networks:
       - ob-net
 

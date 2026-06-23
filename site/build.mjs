@@ -18,7 +18,7 @@ switch (argv[2]) {
 
 async function dev() {
    let ctx = await esbuild.context({
-      entryPoints: ['./main.jsx'],
+      entryPoints: ['./src/main.jsx'],
       loader: {
          '.html': 'text',
          '.woff': 'text',
@@ -33,7 +33,7 @@ async function dev() {
 		plugins: [
 			copy({
 				assets: {
-					from: ['./index.html'],
+					from: ['./src/index.html'],
 					to: ['./index.html']
 				}
 			})
@@ -45,7 +45,7 @@ async function dev() {
 
 async function prod() {
    let build = await esbuild.build({
-      entryPoints: ['./main.jsx'],
+      entryPoints: ['./src/main.jsx'],
       loader: {
          '.html': 'text',
          '.woff': 'text',
@@ -76,7 +76,7 @@ async function prod() {
 		plugins: [
 			copy({
 				assets: {
-					from: ['./index.html'],
+					from: ['./src/index.html'],
 					to: ['./index.html']
 				}
 			})
